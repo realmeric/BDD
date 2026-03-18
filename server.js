@@ -1,11 +1,37 @@
+const storage = require("./storage");
+const rss = require("rss");
 const express = require("express");
 const app = express();
 const port = 3000;
 
-app.get("/", (req, res) => {
-  res.send("Hello World!");
+app.get("/articles", (req, res) => {
+  res.send(storage.getArticles());
 });
 
+app.get("/rss", (req, res) => {
+  var feed = new rss({
+    title: "BDD Feed",
+    feed_url: "http://localhost:3000/rss",
+    site_url: "http://localhost:3000",
+    description: "BDD articles feed",
+  });
+
+  const articles = storage.getArticles();
+  articles.forEach((article) => {
+    feed.item({
+      title: article.title,
+      link: article.url,
+      author: article.author,
+      date: article.publishedAt,
+    });
+  });
+
+  var xml = feed.xml();
+  res.set("Content-Type", "application/rss+xml");
+  res.send(xml);
+});
+
+storage.initDB();
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
 });
