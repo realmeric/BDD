@@ -8,7 +8,7 @@
 - [x] GET /rss — RSS feed
 - [x] GET / — basic HTML reader
 - [x] Add Reddit source (sources/reddit.js)
-- [ ] did fetcher.js to automatically fetch and save from multiple sources
+- [x] did fetcher.js to automatically fetch and save from multiple sources
 
 ## Up Next
 - [ ] GET / — styled HTML reader (readable, not raw)
