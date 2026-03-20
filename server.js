@@ -1,33 +1,18 @@
 const storage = require("./storage");
+const fetcher = require("./fetcher");
 const rss = require("rss");
 const express = require("express");
 const app = express();
 const port = 3000;
 storage.initDB();
-const fetcher = require("./fetcher");
 fetcher.fetchAll();
+
+app.set("view engine", "ejs");
+app.set("views", "./views");
 
 app.get("/", (req, res) => {
   const articles = storage.getArticles();
-  const items = articles
-    .map(
-      (a) => `
-    <li>
-      <a href="${a.url}">${a.title}</a>
-      <small> — ${a.author} · ${a.publishedAt}</small>
-    </li>
-  `,
-    )
-    .join("");
-
-  res.send(`
-    <html>
-      <body>
-        <h1>BBD</h1>
-        <ul>${items}</ul>
-      </body>
-    </html>
-  `);
+  res.render("index", { articles });
 });
 
 app.get("/articles", (req, res) => {
