@@ -7,9 +7,10 @@
 - [x] GET /articles — JSON API
 - [x] GET /rss — RSS feed
 - [x] GET / — basic HTML reader
+- [x] Add Reddit source (sources/reddit.js)
+- [ ] did fetcher.js to automatically fetch and save from multiple sources
 
 ## Up Next
-- [ ] Add Reddit source (sources/reddit.js)
 - [ ] GET / — styled HTML reader (readable, not raw)
 - [ ] Add generic RSS source — ingest any RSS feed URL (sources/rss.js)
 - [ ] Auto-refresh — cron job that re-fetches all sources every N minutes

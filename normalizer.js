@@ -9,4 +9,17 @@ function normalizeStory(story, source) {
     source: source,
   };
 }
-module.exports = { normalizeStory };
+
+function normalizeReddit(posts) {
+  return {
+    id: posts.id,
+    title: posts.title,
+    url: posts.url,
+    score: posts.score,
+    author: posts.author,
+    publishedAt: new Date(posts.created_utc * 1000),
+    source: "reddit",
+  };
+}
+
+module.exports = { normalizeStory, normalizeReddit };

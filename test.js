@@ -1,12 +1,12 @@
-const hackernews = require("./sources/hackernews");
-const normalizer = require("./normalizer");
-const storage = require("./storage");
+const reddit = require("./sources/reddit");
+const { normalizeReddit } = require("./normalizer");
+const { saveArticle } = require("./storage");
+const { initDB } = require("./storage");
 
-storage.initDB();
-hackernews.getTopStories().then((stories) => {
-  const normalized = stories.map((s) =>
-    normalizer.normalizeStory(s, "hackernews"),
-  );
-  normalized.forEach(storage.saveArticle);
+initDB();
+
+reddit.getTopPosts("programming").then((posts) => {
+  const normalized = posts.map(normalizeReddit);
+  normalized.forEach(saveArticle);
   console.log("saved", normalized.length, "articles");
 });

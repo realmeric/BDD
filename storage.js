@@ -3,7 +3,7 @@ const db = new Database("bdd.db");
 
 function initDB() {
   db.exec(`CREATE TABLE IF NOT EXISTS articles (
-    id INTEGER PRIMARY KEY,
+    id TEXT PRIMARY KEY,
     title TEXT,
     url TEXT,
     author TEXT,

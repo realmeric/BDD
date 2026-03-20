@@ -3,6 +3,9 @@ const rss = require("rss");
 const express = require("express");
 const app = express();
 const port = 3000;
+storage.initDB();
+const fetcher = require("./fetcher");
+fetcher.fetchAll();
 
 app.get("/", (req, res) => {
   const articles = storage.getArticles();
@@ -54,7 +57,6 @@ app.get("/rss", (req, res) => {
   res.send(xml);
 });
 
-storage.initDB();
 app.listen(port, () => {
   console.log(`Server running at http://localhost:${port}`);
 });
