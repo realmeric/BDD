@@ -4,6 +4,29 @@ const express = require("express");
 const app = express();
 const port = 3000;
 
+app.get("/", (req, res) => {
+  const articles = storage.getArticles();
+  const items = articles
+    .map(
+      (a) => `
+    <li>
+      <a href="${a.url}">${a.title}</a>
+      <small> — ${a.author} · ${a.publishedAt}</small>
+    </li>
+  `,
+    )
+    .join("");
+
+  res.send(`
+    <html>
+      <body>
+        <h1>BBD</h1>
+        <ul>${items}</ul>
+      </body>
+    </html>
+  `);
+});
+
 app.get("/articles", (req, res) => {
   res.send(storage.getArticles());
 });
