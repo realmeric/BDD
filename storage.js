@@ -28,9 +28,14 @@ function saveArticle(article) {
   );
 }
 
-function getArticles() {
-  const stmt = db.prepare("SELECT * FROM articles");
-  return stmt.all();
+function getArticles(source) {
+  if (source) {
+    const stmt = db.prepare("SELECT * FROM articles WHERE source = ?");
+    return stmt.all(source);
+  } else {
+    const stmt = db.prepare("SELECT * FROM articles");
+    return stmt.all();
+  }
 }
 
 module.exports = {

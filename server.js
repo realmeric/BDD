@@ -18,7 +18,8 @@ app.get("/", (req, res) => {
 });
 
 app.get("/articles", (req, res) => {
-  res.send(storage.getArticles());
+  const source = req.query.source;
+  res.send(storage.getArticles(source));
 });
 
 app.get("/rss", (req, res) => {
