@@ -1,11 +1,13 @@
 const storage = require("./storage");
 const fetcher = require("./fetcher");
+const cron = require("node-cron");
 const rss = require("rss");
 const express = require("express");
 const app = express();
 const port = 3000;
 storage.initDB();
 fetcher.fetchAll();
+cron.schedule("0 8 * * *", fetcher.fetchAll);
 
 app.set("view engine", "ejs");
 app.set("views", "./views");

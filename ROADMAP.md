@@ -9,12 +9,12 @@
 - [x] GET / — basic HTML reader
 - [x] Add Reddit source (sources/reddit.js)
 - [x] did fetcher.js to automatically fetch and save from multiple sources
+- [x] GET / — styled HTML reader (readable, not raw)
+- [x] Auto-refresh — cron job that re-fetches all sources every N minutes
+- [ ] GET /articles?source=hackernews — filter by source
 
 ## Up Next
-- [ ] GET / — styled HTML reader (readable, not raw)
 - [ ] Add generic RSS source — ingest any RSS feed URL (sources/rss.js)
-- [ ] Auto-refresh — cron job that re-fetches all sources every N minutes
-- [ ] GET /articles?source=hackernews — filter by source
 
 ## Later
 - [ ] Add scraping source (cheerio or puppeteer)
