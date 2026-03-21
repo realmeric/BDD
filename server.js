@@ -13,7 +13,8 @@ app.set("view engine", "ejs");
 app.set("views", "./views");
 
 app.get("/", (req, res) => {
-  const articles = storage.getArticles();
+  const source = req.query.source;
+  const articles = storage.getArticles(source);
   res.render("index", { articles });
 });
 
