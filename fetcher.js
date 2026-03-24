@@ -14,19 +14,19 @@ function fetchAll() {
       normalizeStory(story, "hackernews"),
     );
     normalized.forEach(saveArticle);
-    console.log("saved", normalized.length, "articles");
+    console.log("hackernews saved", normalized.length, "articles");
   });
 
   reddit.getTopPosts("programming").then((posts) => {
     const normalized = posts.map((post) => normalizeReddit(post, "reddit"));
     normalized.forEach(saveArticle);
-    console.log("saved", normalized.length, "articles");
+    console.log("reddit saved", normalized.length, "articles");
   });
 
-  rss.fetchRssFeed("https://hnrss.org/frontpage").then((feed) => {
+  rss.fetchRssFeed("http://feeds.bbci.co.uk/news/rss.xml").then((feed) => {
     const normalized = feed.items.map((item) => normalizeRss(item, "rss"));
     normalized.forEach(saveArticle);
-    console.log("saved", normalized.length, "articles");
+    console.log("rss saved", normalized.length, "articles");
   });
 }
 
