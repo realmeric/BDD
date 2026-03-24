@@ -12,9 +12,7 @@
 - [x] GET / — styled HTML reader (readable, not raw)
 - [x] Auto-refresh — cron job that re-fetches all sources every N minutes
 - [x] GET /articles?source=hackernews — filter by source
-
-## Up Next
-- [ ] Add generic RSS source — ingest any RSS feed URL (sources/rss.js)
+- [x] Add generic RSS source — ingest any RSS feed URL (sources/rss.js)
 
 ## Later
 - [ ] Add scraping source (cheerio or puppeteer)
