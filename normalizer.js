@@ -10,7 +10,7 @@ function normalizeStory(story, source) {
   };
 }
 
-function normalizeReddit(posts) {
+function normalizeReddit(posts, source) {
   return {
     id: posts.id,
     title: posts.title,
@@ -18,8 +18,20 @@ function normalizeReddit(posts) {
     score: posts.score,
     author: posts.author,
     publishedAt: new Date(posts.created_utc * 1000),
-    source: "reddit",
+    source: source,
   };
 }
 
-module.exports = { normalizeStory, normalizeReddit };
+function normalizeRss(feed, source) {
+  return {
+    id: feed.guid,
+    title: feed.title,
+    url: feed.link,
+    score: 0,
+    author: feed.creator,
+    publishedAt: new Date(feed.isoDate),
+    source: source,
+  };
+}
+
+module.exports = { normalizeStory, normalizeReddit, normalizeRss };
