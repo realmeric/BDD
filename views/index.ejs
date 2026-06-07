@@ -1,32 +1,248 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Articles</title>
-        <style>
-            body {
-                max-width: 800px;
-                font-family: Arial, sans-serif;
-                margin: 0 auto;
-                padding: 0 20px;
-            }
-            h1 {
-                text-align: center;
-            }
-        </style>
-    </head>
-    <body>
-        <h1>Articles</h1>
-        <a href="/">All</a> |
-        <a href="/?source=hackernews">HackerNews</a> |
-        <a href="/?source=reddit">Reddit</a>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BDD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #040404;
+      --text:    #d8d8d8;
+      --muted:   #484848;
+      --dim:     #222;
+      --line:    rgba(255, 255, 255, 0.07);
+      --mono:    'Space Mono', 'Courier New', monospace;
+    }
 
-        <ul>
-            <% articles.forEach(a => { %>
-            <li>
-                <a href="<%= a.url %>"><%= a.title %></a>
-                <small> by <%= a.author %> on <%= a.source %></small>
-            </li>
-            <% }) %>
-        </ul>
-    </body>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(255,255,255,0.18) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    body {
+      font-family: var(--mono);
+      color: var(--text);
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0 28px 96px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    header {
+      padding: 52px 0 28px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .wordmark {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .wordmark small {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    .count {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 16px 0;
+      margin-right: 28px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-bottom: 1px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.1s, border-color 0.1s;
+    }
+
+    nav a:hover   { color: #fff; }
+    nav a.active  { color: #fff; border-bottom-color: #fff; }
+
+    nav .rss-link {
+      margin-left: auto;
+      margin-right: 0;
+    }
+
+    /* ── Article list ── */
+    ol {
+      list-style: none;
+      counter-reset: item;
+    }
+
+    .article {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 0 18px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+
+    .article:hover .num { color: var(--muted); }
+
+    .num {
+      font-size: 11px;
+      color: var(--dim);
+      letter-spacing: 0.05em;
+      padding-top: 1px;
+      user-select: none;
+      transition: color 0.15s;
+    }
+
+    .title {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 8px;
+      transition: color 0.1s;
+    }
+
+    .title:hover {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(255,255,255,0.35);
+    }
+
+    .meta {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--dim);
+      padding: 1px 6px;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .sep {
+      color: var(--dim);
+      user-select: none;
+    }
+
+    /* ── Empty ── */
+    .empty {
+      padding: 72px 0 0 54px;
+      font-size: 10px;
+      color: var(--dim);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 52px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--dim);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wordmark">
+      BDD
+      <small>news aggregator</small>
+    </div>
+    <span class="count"><%= articles.length %> articles</span>
+  </header>
+
+  <nav>
+    <a href="/" class="<%= !source ? 'active' : '' %>">All</a>
+    <a href="/?source=hackernews" class="<%= source === 'hackernews' ? 'active' : '' %>">Hackernews</a>
+    <a href="/?source=reddit"     class="<%= source === 'reddit'     ? 'active' : '' %>">Reddit</a>
+    <a href="/?source=bbc"        class="<%= source === 'bbc'        ? 'active' : '' %>">BBC</a>
+    <a href="/rss" class="rss-link">RSS ↗</a>
+  </nav>
+
+  <% if (articles.length === 0) { %>
+    <p class="empty">No articles found</p>
+  <% } else { %>
+  <ol>
+    <% articles.forEach((a, i) => { %>
+    <li class="article">
+      <span class="num"><%= String(i + 1).padStart(2, '0') %></span>
+      <div>
+        <a class="title" href="<%= a.url %>" target="_blank" rel="noopener noreferrer">
+          <%= a.title %>
+        </a>
+        <div class="meta">
+          <span class="tag"><%= a.source %></span>
+          <% if (a.author) { %>
+            <span class="sep">/</span>
+            <span><%= a.author %></span>
+          <% } %>
+          <% if (a.score) { %>
+            <span class="sep">/</span>
+            <span><%= a.score %> pts</span>
+          <% } %>
+          <% if (a.publishedAt) { %>
+            <span class="sep">/</span>
+            <span><%= new Date(a.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
+          <% } %>
+        </div>
+      </div>
+    </li>
+    <% }) %>
+  </ol>
+  <% } %>
+
+  <footer>
+    <span>BDD / news terminal</span>
+    <span>refreshes daily · 08:00 UTC</span>
+  </footer>
+
+</body>
 </html>

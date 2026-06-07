@@ -15,7 +15,7 @@ app.set("views", "./views");
 app.get("/", (req, res) => {
   const source = req.query.source;
   const articles = storage.getArticles(source);
-  res.render("index", { articles });
+  res.render("index", { articles, source });
 });
 
 app.get("/articles", (req, res) => {
