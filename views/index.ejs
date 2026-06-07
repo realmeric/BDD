@@ -98,6 +98,13 @@
       margin-right: 0;
     }
 
+    .nav-sep {
+      color: var(--dim);
+      margin: 0 8px;
+      user-select: none;
+      font-size: 10px;
+    }
+
     /* ── Article list ── */
     ol {
       list-style: none;
@@ -199,11 +206,31 @@
     <span class="count"><%= articles.length %> articles</span>
   </header>
 
+  <%
+    // Builds a URL preserving params not being overridden.
+    function qs(overrides) {
+      const p = {};
+      if (source) p.source = source;
+      if (sort && sort !== 'date') p.sort = sort;
+      Object.assign(p, overrides);
+      Object.keys(p).forEach(k => { if (!p[k]) delete p[k]; });
+      const str = Object.entries(p).map(([k,v]) => k + '=' + encodeURIComponent(v)).join('&');
+      return str ? '/?' + str : '/';
+    }
+  %>
+
   <nav>
-    <a href="/" class="<%= !source ? 'active' : '' %>">All</a>
-    <a href="/?source=hackernews" class="<%= source === 'hackernews' ? 'active' : '' %>">Hackernews</a>
-    <a href="/?source=reddit"     class="<%= source === 'reddit'     ? 'active' : '' %>">Reddit</a>
-    <a href="/?source=bbc"        class="<%= source === 'bbc'        ? 'active' : '' %>">BBC</a>
+    <a href="<%= qs({source: null}) %>"              class="<%= !source ? 'active' : '' %>">All</a>
+    <a href="<%= qs({source: 'hackernews'}) %>"      class="<%= source === 'hackernews' ? 'active' : '' %>">Hackernews</a>
+    <a href="<%= qs({source: 'reddit'}) %>"          class="<%= source === 'reddit'     ? 'active' : '' %>">Reddit</a>
+    <a href="<%= qs({source: 'bbc'}) %>"             class="<%= source === 'bbc'        ? 'active' : '' %>">BBC</a>
+
+    <span class="nav-sep">|</span>
+
+    <a href="<%= qs({sort: 'date'})  %>" class="<%= (!sort || sort === 'date')  ? 'active' : '' %>">Date</a>
+    <a href="<%= qs({sort: 'score'}) %>" class="<%= sort === 'score' ? 'active' : '' %>">Score</a>
+    <a href="<%= qs({sort: 'title'}) %>" class="<%= sort === 'title' ? 'active' : '' %>">Title</a>
+
     <a href="/api/v1/rss" class="rss-link">RSS ↗</a>
   </nav>
 

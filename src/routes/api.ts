@@ -7,7 +7,8 @@ const router = Router();
 
 router.get('/articles', (req, res) => {
   const source = req.query.source as string | undefined;
-  res.json(getArticles(source));
+  const sort   = req.query.sort   as string | undefined;
+  res.json(getArticles(source, sort));
 });
 
 router.get('/health', (_req, res) => {
